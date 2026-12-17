@@ -7,6 +7,32 @@ on:
     branches: [main]
 
 jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.10.0
+          run_install: true
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Build extension
+        run: pnpm build
+
+      - name: Check TypeScript
+        run: npx tsc --noEmit
+
   test:
     runs-on: ubuntu-latest
     steps:
@@ -24,17 +50,25 @@ jobs:
           version: 11.10.0
           run_install: true
 
-      - name: Build extension
-        run: pnpm build
-
-      - name: Check TypeScript
-        run: npx tsc --noEmit
-
       - name: Run tests
         run: pnpm test
 
-      - name: Check formatting
-        run: pnpm format:check
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.10.0
+          run_install: true
 
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium

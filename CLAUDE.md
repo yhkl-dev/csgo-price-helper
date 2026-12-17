@@ -122,7 +122,7 @@ Coverage is configured for `utils/**/*.ts` files. All pure utility functions in 
 
 ## CI/CD
 
-Test workflow (`.github/workflows/test.yml`) runs on push/PR to `main`: build, TypeScript check, Vitest, Prettier check, and Playwright extension E2E tests.
+Test workflow (`.github/workflows/test.yml`) runs on push/PR to `main` with three parallel jobs: `quality` (Prettier check, build, TypeScript check), `test` (Vitest), and `e2e` (Playwright extension tests).
 
 Edge Add-ons submit workflow (`.github/workflows/submit-edge.yml`) triggers on `workflow_dispatch`. Builds for `edge-mv3` target, packages to zip, and uploads as a draft GitHub Release for manual submission to Partner Center.
 
