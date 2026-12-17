@@ -56,8 +56,8 @@ All host permissions are limited to the API endpoints required for price compari
 ## Tech Stack
 
 - [Plasmo](https://docs.plasmo.com/) v0.90.5 — Browser Extension Framework
-- React 18 + TypeScript 5.3
-- Tailwind CSS v3 + shadcn/ui
+- React 19 + TypeScript 7
+- Tailwind CSS v4 + shadcn/ui
 - Vitest + happy-dom
 
 ## Development

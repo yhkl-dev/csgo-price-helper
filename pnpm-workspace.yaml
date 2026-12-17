@@ -5,3 +5,5 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+patchedDependencies:
+  jiti@2.7.0: patches/jiti@2.7.0.patch

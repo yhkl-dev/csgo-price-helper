@@ -27,6 +27,8 @@ npx prettier --write .
 
 Builds require `SHARP_DIST_BASE_URL=https://npmmirror.com/mirrors/sharp-libvips/v8.14.5/` (set in `package.json` scripts, uses npmmirror for China accessibility).
 
+Tailwind CSS v4 is compiled via `@tailwindcss/postcss`. `patches/jiti@2.7.0.patch` rewrites `node:`-prefixed builtin imports in jiti so Plasmo's Parcel 2.9 resolver can load the Tailwind PostCSS plugin; keep the patch when upgrading jiti.
+
 ## Architecture
 
 ### Plasmo Structure
@@ -80,7 +82,7 @@ Builds require `SHARP_DIST_BASE_URL=https://npmmirror.com/mirrors/sharp-libvips/
 
 ### UI Components
 
-Uses **shadcn/ui** (Table component in `@/components/ui/table.tsx`) + **Tailwind CSS v3** with `tailwindcss-animate`. Path aliases: `@/` → `./@/`, `~` → `./` (configured in `tsconfig.json`).
+Uses **shadcn/ui** (Table component in `@/components/ui/table.tsx`) + **Tailwind CSS v4** (CSS-first config in `style.css`). Path aliases: `@/` → `./@/`, `~` → `./` (configured in `tsconfig.json`).
 
 Platform color dots: BUFF (orange), UUYP (purple), Steam (blue), C5 (green), IGXE (cyan). Sell prices are color-coded (green = lowest, red = highest) when multiple platforms have comparable prices.
 

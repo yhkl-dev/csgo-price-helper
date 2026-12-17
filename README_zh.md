@@ -56,8 +56,8 @@
 ## 技术栈
 
 - [Plasmo](https://docs.plasmo.com/) v0.90.5 — 浏览器扩展框架
-- React 18 + TypeScript 5.3
-- Tailwind CSS v3 + shadcn/ui
+- React 19 + TypeScript 7
+- Tailwind CSS v4 + shadcn/ui
 - Vitest + happy-dom
 
 ## 本地开发
