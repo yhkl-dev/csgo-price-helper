@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Cross-browser extension built on [Plasmo](https://docs.plasmo.com/) v0.90.5 (React 18 + TypeScript 5.3). Compares CS2 item prices (sell orders, buy orders, rental prices) across five trading platforms: BUFF, UUYP, Steam, C5, and IGXE. Targets Chrome Web Store and Microsoft Edge Add-ons.
+Cross-browser extension built on [Plasmo](https://docs.plasmo.com/) v0.90.5 (React 19 + TypeScript 7). Compares CS2 item prices (sell orders, buy orders, rental prices) across five trading platforms: BUFF, UUYP, Steam, C5, and IGXE. Targets Chrome Web Store and Microsoft Edge Add-ons.
 
 ## Commands
 
@@ -17,6 +17,8 @@ pnpm package:edge     # Package as Edge Add-ons zip
 pnpm test             # Run Vitest tests once
 pnpm test:watch       # Run tests in watch mode
 pnpm test:coverage    # Run tests with coverage report
+pnpm test:e2e         # Build and run Playwright extension E2E tests
+pnpm format:check     # Check formatting with Prettier
 ```
 
 Formatting via Prettier (no eslint):
@@ -34,11 +36,13 @@ Tailwind CSS v4 is compiled via `@tailwindcss/postcss`. `patches/jiti@2.7.0.patc
 ### Plasmo Structure
 
 **Entry points:**
+
 - `popup.tsx` — Main popup UI. Only functions when the user is on a BUFF item page.
 - `background/index.ts` — Service worker entry (empty; message handlers auto-discovered in `background/messages/`).
 - `contents/uuyp-device.ts` — Content script injected on `youpin898.com` to extract device identifiers from `localStorage` and persist them to `chrome.storage.local`.
 
 **Popup-to-Background communication:** Uses `@plasmohq/messaging`. Handlers in `background/messages/` are auto-discovered by Plasmo. `popup.tsx` calls them via `sendToBackground()`:
+
 - `get-page-info` — Detects whether the active tab is a BUFF page and extracts the goods ID from the URL.
 - `get-cookies` — Reads cookies for a given URL (used for BUFF and UUYP auth).
 - `uuyp-fetch` — Proxies POST requests through the background service worker to bypass CORS for UUYP API calls.
@@ -60,25 +64,25 @@ Tailwind CSS v4 is compiled via `@tailwindcss/postcss`. `patches/jiti@2.7.0.patc
 
 ### Key Files
 
-| File | Purpose |
-|------|---------|
-| `popup.tsx` | Main UI component, orchestrates data fetching, renders price comparison table with skeleton/error/empty/search states |
-| `utils/goods.ts` | Raw API calls for all five platforms, item ID lookups, JWT decoding |
-| `utils/fetch-data.ts` | Platform-specific fetch orchestration (fetchBuffData, fetchUUYPData, etc.), auth header construction |
-| `utils/helpers.ts` | Pure utility functions: price parsing/formatting, URL construction, `createDataType` factory |
-| `utils/types.ts` | TypeScript interfaces for API responses and internal data types |
-| `utils/cache.ts` | Price cache layer: 30-second TTL via `chrome.storage.local`, keyed by `market_hash_name` |
-| `utils/search.ts` | Item search: builds in-memory index from Steam mapping data, filters by name substring |
-| `hooks/useC5ApiKey.ts` | React hook for C5 API key state management (read/write/edit from `chrome.storage.local`) |
-| `background/messages/get-page-info.ts` | Parses active tab URL to detect BUFF pages and extract goods ID |
-| `background/messages/get-cookies.ts` | Reads platform cookies via `chrome.cookies.getAll()` |
-| `background/messages/uuyp-fetch.ts` | CORS proxy for UUYP POST API calls |
-| `background/messages/igxe-fetch.ts` | CORS proxy for IGXE GET API calls |
-| `contents/uuyp-device.ts` | Content script that extracts UUYP device identifiers from `localStorage` |
-| `SteamTradingSite-ID-Mapper/` | Git submodule with JSON mapping files for Steam, UUYP, C5, and IGXE |
-| `test/setup.ts` | Vitest global setup: mocks `chrome.i18n` and `chrome.storage` APIs |
-| `locales/en/messages.json` | English i18n strings |
-| `locales/zh_cn/messages.json` | Chinese i18n strings |
+| File                                   | Purpose                                                                                                               |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `popup.tsx`                            | Main UI component, orchestrates data fetching, renders price comparison table with skeleton/error/empty/search states |
+| `utils/goods.ts`                       | Raw API calls for all five platforms, item ID lookups, JWT decoding                                                   |
+| `utils/fetch-data.ts`                  | Platform-specific fetch orchestration (fetchBuffData, fetchUUYPData, etc.), auth header construction                  |
+| `utils/helpers.ts`                     | Pure utility functions: price parsing/formatting, URL construction, `createDataType` factory                          |
+| `utils/types.ts`                       | TypeScript interfaces for API responses and internal data types                                                       |
+| `utils/cache.ts`                       | Price cache layer: 30-second TTL via `chrome.storage.local`, keyed by `market_hash_name`                              |
+| `utils/search.ts`                      | Item search: builds in-memory index from Steam mapping data, filters by name substring                                |
+| `hooks/useC5ApiKey.ts`                 | React hook for C5 API key state management (read/write/edit from `chrome.storage.local`)                              |
+| `background/messages/get-page-info.ts` | Parses active tab URL to detect BUFF pages and extract goods ID                                                       |
+| `background/messages/get-cookies.ts`   | Reads platform cookies via `chrome.cookies.getAll()`                                                                  |
+| `background/messages/uuyp-fetch.ts`    | CORS proxy for UUYP POST API calls                                                                                    |
+| `background/messages/igxe-fetch.ts`    | CORS proxy for IGXE GET API calls                                                                                     |
+| `contents/uuyp-device.ts`              | Content script that extracts UUYP device identifiers from `localStorage`                                              |
+| `SteamTradingSite-ID-Mapper/`          | Git submodule with JSON mapping files for Steam, UUYP, C5, and IGXE                                                   |
+| `test/setup.ts`                        | Vitest global setup: mocks `chrome.i18n` and `chrome.storage` APIs                                                    |
+| `locales/en/messages.json`             | English i18n strings                                                                                                  |
+| `locales/zh_cn/messages.json`          | Chinese i18n strings                                                                                                  |
 
 ### UI Components
 
@@ -108,11 +112,17 @@ Uses Chrome's `chrome.i18n` API. Translations in `locales/{en,zh_cn}/messages.js
 
 ## Testing
 
-Vitest with `happy-dom` environment. Tests live in `utils/__tests__/`. The test setup (`test/setup.ts`) mocks `chrome.i18n.getMessage` and `chrome.storage` APIs.
+- **Unit tests:** Vitest with `happy-dom` environment in `utils/__tests__/` (`helpers`, `goods`, `cache`) — pure logic and cache behavior.
+- **API mock cascade tests:** `utils/__tests__/fetch-data.test.ts` mocks `fetch`, `sendToBackground`, and `chrome.storage` to verify BUFF baseline fetching plus parallel Steam/UUYP/C5/IGXE fan-out and error/fallback paths.
+- **UI tests:** `test/popup.test.tsx` uses Testing Library to render `popup.tsx` with mocked background messaging and platform fetchers, covering search mode, BUFF table, cached data, loading/error/retry, row navigation, and C5 API key editing.
+- **E2E tests:** Playwright in `e2e/` builds the extension and loads it into Chromium via persistent context, exercising the popup search UI. Run `pnpm exec playwright install chromium` once before local E2E runs.
+- The test setup (`test/setup.ts`) mocks `chrome.i18n`, `chrome.storage` APIs, and registers Testing Library cleanup.
 
 Coverage is configured for `utils/**/*.ts` files. All pure utility functions in `utils/helpers.ts` should have test coverage.
 
 ## CI/CD
+
+Test workflow (`.github/workflows/test.yml`) runs on push/PR to `main`: build, TypeScript check, Vitest, Prettier check, and Playwright extension E2E tests.
 
 Edge Add-ons submit workflow (`.github/workflows/submit-edge.yml`) triggers on `workflow_dispatch`. Builds for `edge-mv3` target, packages to zip, and uploads as a draft GitHub Release for manual submission to Partner Center.
 

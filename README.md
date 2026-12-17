@@ -11,13 +11,13 @@ Compare CS2 item prices (sell orders, buy orders, rental prices) across BUFF, UU
 
 ## Platforms
 
-| Platform | Sell | Buy | Rent | Auth |
-|----------|------|-----|------|------|
-| Steam | ✅ | ✅ | — | Public |
-| BUFF | ✅ | ✅ | — | Cookies |
-| UUYP | ✅ | ✅ | ✅ | Bearer Token |
-| C5 | ✅ | ✅ | — | API Key (OpenAPI) |
-| IGXE | ✅ | ✅ | ✅ | Public |
+| Platform | Sell | Buy | Rent | Auth              |
+| -------- | ---- | --- | ---- | ----------------- |
+| Steam    | ✅   | ✅  | —    | Public            |
+| BUFF     | ✅   | ✅  | —    | Cookies           |
+| UUYP     | ✅   | ✅  | ✅   | Bearer Token      |
+| C5       | ✅   | ✅  | —    | API Key (OpenAPI) |
+| IGXE     | ✅   | ✅  | ✅   | Public            |
 
 ## Installation
 
@@ -34,16 +34,16 @@ Compare CS2 item prices (sell orders, buy orders, rental prices) across BUFF, UU
 
 ## Permissions
 
-| Permission | Justification |
-|------------|---------------|
-| **Tabs** | Read the current tab URL to detect BUFF.163.com goods pages and extract the item ID. Only the active tab is read — no history or navigation data is accessed. |
-| **Cookies** | Access BUFF.163.com and youpin898.com session cookies to authenticate API requests. Only these two domains are touched. |
-| **Storage** | Store UUYP device identifiers, C5 API key, and price cache locally. No other data is stored. |
-| **Host: buff.163.com** | Read item listing pages and call BUFF market API for sell/buy orders. |
-| **Host: youpin898.com** | Inject content script to extract device identifiers; call UUYP API for prices. |
-| **Host: steamcommunity.com** | Call Steam Community Market API for item price histograms. |
-| **Host: c5game.com** | Call C5 OpenAPI for batch price queries and max buy price. Requires app-key from C5 merchant dashboard. |
-| **Host: igxe.cn** | Call IGXE public API for sell listings, purchase orders, and lease prices. |
+| Permission                   | Justification                                                                                                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tabs**                     | Read the current tab URL to detect BUFF.163.com goods pages and extract the item ID. Only the active tab is read — no history or navigation data is accessed. |
+| **Cookies**                  | Access BUFF.163.com and youpin898.com session cookies to authenticate API requests. Only these two domains are touched.                                       |
+| **Storage**                  | Store UUYP device identifiers, C5 API key, and price cache locally. No other data is stored.                                                                  |
+| **Host: buff.163.com**       | Read item listing pages and call BUFF market API for sell/buy orders.                                                                                         |
+| **Host: youpin898.com**      | Inject content script to extract device identifiers; call UUYP API for prices.                                                                                |
+| **Host: steamcommunity.com** | Call Steam Community Market API for item price histograms.                                                                                                    |
+| **Host: c5game.com**         | Call C5 OpenAPI for batch price queries and max buy price. Requires app-key from C5 merchant dashboard.                                                       |
+| **Host: igxe.cn**            | Call IGXE public API for sell listings, purchase orders, and lease prices.                                                                                    |
 
 All host permissions are limited to the API endpoints required for price comparison. No browsing data is collected.
 
@@ -58,7 +58,7 @@ All host permissions are limited to the API endpoints required for price compari
 - [Plasmo](https://docs.plasmo.com/) v0.90.5 — Browser Extension Framework
 - React 19 + TypeScript 7
 - Tailwind CSS v4 + shadcn/ui
-- Vitest + happy-dom
+- Vitest + React Testing Library + Playwright
 
 ## Development
 
@@ -67,8 +67,10 @@ pnpm install          # Install dependencies
 pnpm dev              # Dev mode (hot reload, Chrome target)
 pnpm build            # Production build → build/chrome-mv3-prod/
 pnpm build:edge       # Production build for Edge → build/edge-mv3-prod/
-pnpm test             # Run tests
+pnpm test             # Run unit, integration, and UI tests
 pnpm test:coverage    # Run tests with coverage report
+pnpm test:e2e         # Build and run Playwright extension E2E tests
+pnpm format:check     # Check formatting with Prettier
 ```
 
 Requires `SHARP_DIST_BASE_URL=https://npmmirror.com/mirrors/sharp-libvips/v8.14.5/` for builds (set in `package.json` scripts).
