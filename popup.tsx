@@ -325,7 +325,7 @@ function IndexPopup() {
         <img
           src={goodsInfo.icon_url}
           alt={goodsInfo.name || ""}
-          className="w-7 h-7 rounded-sm flex-shrink-0"
+          className="w-7 h-7 rounded-sm shrink-0"
           onError={(e) => {
             ;(e.target as HTMLImageElement).style.display = "none"
           }}
@@ -379,7 +379,7 @@ function IndexPopup() {
                               <td key={column.key} className="px-4 py-2">
                                 <div className="flex items-center gap-2.5">
                                   <span
-                                    className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${PLATFORM_COLORS[data.Platform] || "bg-gray-400"}`}
+                                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${PLATFORM_COLORS[data.Platform] || "bg-gray-400"}`}
                                   />
                                   <span className="text-sm font-medium text-foreground">
                                     {data.Platform}

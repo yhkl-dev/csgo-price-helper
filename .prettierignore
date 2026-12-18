@@ -1,0 +1,9 @@
+node_modules
+build
+.plasmo
+coverage
+SteamTradingSite-ID-Mapper
+pnpm-lock.yaml
+playwright-report
+test-results
+blob-report

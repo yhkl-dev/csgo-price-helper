@@ -1,4 +1,5 @@
-import { vi } from "vitest"
+import { cleanup } from "@testing-library/react"
+import { afterEach, vi } from "vitest"
 
 const messages: Record<string, string> = {
   notAvailable: "N/A",
@@ -39,7 +40,12 @@ vi.stubGlobal("chrome", {
   storage: {
     local: {
       get: vi.fn().mockResolvedValue({}),
-      set: vi.fn().mockResolvedValue(undefined)
+      set: vi.fn().mockResolvedValue(undefined),
+      remove: vi.fn().mockResolvedValue(undefined)
     }
   }
+})
+
+afterEach(() => {
+  cleanup()
 })
